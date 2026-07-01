@@ -39,15 +39,25 @@ const playerNameInput = document.getElementById('playerName');
 const loadingScreen = document.getElementById('loadingScreen');
 
 playBtn.addEventListener('click', () => {
-    const name = playerNameInput.value.trim() || 'Anonymous Bean';
-    
-    // Show loading screen
+    // Show loading screen (infinite)
     loadingScreen.classList.add('active');
     
-    // Simulate finding game
-    setTimeout(() => {
-        alert(`Welcome, ${name}! 🫘\n\nThis is a demo - the actual game would load here!`);
-        loadingScreen.classList.remove('active');
+    // Cycle through loading messages
+    const loadingTexts = [
+        'Finding game...',
+        'Connecting to server...',
+        'Loading map...',
+        'Waiting for players...',
+        'Almost ready...',
+        'Joining lobby...',
+        'Syncing...'
+    ];
+    const loadingTextEl = document.querySelector('.loading-text');
+    let textIndex = 0;
+    
+    setInterval(() => {
+        textIndex = (textIndex + 1) % loadingTexts.length;
+        loadingTextEl.textContent = loadingTexts[textIndex];
     }, 2500);
 });
 
@@ -60,11 +70,11 @@ playerNameInput.addEventListener('keypress', (e) => {
 
 // ===== Player Count Animation =====
 const playerCountEl = document.getElementById('playerCount');
-let baseCount = 2847;
+let baseCount = 347;
 
 function updatePlayerCount() {
-    const change = Math.floor(Math.random() * 20) - 10;
-    baseCount = Math.max(1500, Math.min(5000, baseCount + change));
+    const change = Math.floor(Math.random() * 10) - 5;
+    baseCount = Math.max(180, Math.min(600, baseCount + change));
     playerCountEl.textContent = baseCount.toLocaleString();
 }
 
