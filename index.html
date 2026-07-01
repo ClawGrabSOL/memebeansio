@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEMEBEANS.io - Free Multiplayer Bean Battle Royale</title>
+    <meta name="description" content="Race, jump, and meme your way to victory! Free browser-based multiplayer battle royale game.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫘</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating beans background -->
+    <div class="beans-bg" id="beansBg"></div>
+
+    <!-- Main container -->
+    <div class="game-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-wrap">
+                <div class="bean-logo">🫘</div>
+                <h1 class="logo-text">MEME<span>BEANS</span>.io</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-link">🏆 Leaderboard</a>
+                <a href="#" class="nav-link">🎨 Skins</a>
+                <a href="#" class="nav-link">❓ How to Play</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <main class="hero">
+            <div class="hero-content">
+                <div class="title-badge">🔥 FREE TO PLAY</div>
+                <h2 class="hero-title">
+                    Race. Jump. <span class="highlight">MEME.</span>
+                </h2>
+                <p class="hero-subtitle">
+                    Battle 30+ players in chaotic obstacle courses! Be the last bean standing!
+                </p>
+                
+                <!-- Play Section -->
+                <div class="play-section">
+                    <div class="name-input-wrap">
+                        <input type="text" id="playerName" class="name-input" placeholder="Enter your name..." maxlength="16">
+                        <div class="input-bean">🫘</div>
+                    </div>
+                    <button class="play-btn" id="playBtn">
+                        <span class="play-btn-text">▶ PLAY NOW</span>
+                        <span class="play-btn-glow"></span>
+                    </button>
+                    <div class="player-count">
+                        <span class="pulse-dot"></span>
+                        <span id="playerCount">2,847</span> players online
+                    </div>
+                </div>
+
+                <!-- Game Modes -->
+                <div class="game-modes">
+                    <div class="mode-card active" data-mode="battle">
+                        <div class="mode-icon">⚔️</div>
+                        <div class="mode-info">
+                            <div class="mode-name">Battle Royale</div>
+                            <div class="mode-desc">32 players, 1 winner</div>
+                        </div>
+                    </div>
+                    <div class="mode-card" data-mode="teams">
+                        <div class="mode-icon">👥</div>
+                        <div class="mode-info">
+                            <div class="mode-name">Team Mode</div>
+                            <div class="mode-desc">4v4v4v4 chaos</div>
+                        </div>
+                    </div>
+                    <div class="mode-card" data-mode="custom">
+                        <div class="mode-icon">🎮</div>
+                        <div class="mode-info">
+                            <div class="mode-name">Custom Game</div>
+                            <div class="mode-desc">Play with friends</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bean Characters -->
+            <div class="hero-beans">
+                <div class="bean bean-1">
+                    <div class="bean-body green">
+                        <div class="bean-face">
+                            <div class="bean-eyes">
+                                <div class="eye"></div>
+                                <div class="eye"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bean-shadow"></div>
+                </div>
+                <div class="bean bean-2">
+                    <div class="bean-body pink">
+                        <div class="bean-face">
+                            <div class="bean-eyes">
+                                <div class="eye"></div>
+                                <div class="eye"></div>
+                            </div>
+                        </div>
+                        <div class="bean-accessory crown">👑</div>
+                    </div>
+                    <div class="bean-shadow"></div>
+                </div>
+                <div class="bean bean-3">
+                    <div class="bean-body yellow">
+                        <div class="bean-face">
+                            <div class="bean-eyes">
+                                <div class="eye"></div>
+                                <div class="eye"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bean-shadow"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Features -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🏃</div>
+                <h3>Insane Obstacles</h3>
+                <p>Dodge swinging hammers, slippery slopes, and spinning platforms!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">😂</div>
+                <h3>Meme Skins</h3>
+                <p>Doge, Pepe, Wojak, and 100+ hilarious outfits to unlock!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Global Servers</h3>
+                <p>Play with beans from around the world, lag-free!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏗️</div>
+                <h3>Level Editor</h3>
+                <p>Create and share your own chaotic courses!</p>
+            </div>
+        </section>
+
+        <!-- Leaderboard Preview -->
+        <section class="leaderboard-section">
+            <h2 class="section-title">🏆 Top Beans Today</h2>
+            <div class="leaderboard">
+                <div class="lb-entry gold">
+                    <div class="lb-rank">1</div>
+                    <div class="lb-player">
+                        <span class="lb-bean">🫘</span>
+                        <span class="lb-name">xX_BeanGod_Xx</span>
+                    </div>
+                    <div class="lb-wins">47 wins</div>
+                </div>
+                <div class="lb-entry silver">
+                    <div class="lb-rank">2</div>
+                    <div class="lb-player">
+                        <span class="lb-bean">🫘</span>
+                        <span class="lb-name">DogeBean420</span>
+                    </div>
+                    <div class="lb-wins">43 wins</div>
+                </div>
+                <div class="lb-entry bronze">
+                    <div class="lb-rank">3</div>
+                    <div class="lb-player">
+                        <span class="lb-bean">🫘</span>
+                        <span class="lb-name">SirJumpsALot</span>
+                    </div>
+                    <div class="lb-wins">41 wins</div>
+                </div>
+                <div class="lb-entry">
+                    <div class="lb-rank">4</div>
+                    <div class="lb-player">
+                        <span class="lb-bean">🫘</span>
+                        <span class="lb-name">BeanQueen99</span>
+                    </div>
+                    <div class="lb-wins">38 wins</div>
+                </div>
+                <div class="lb-entry">
+                    <div class="lb-rank">5</div>
+                    <div class="lb-player">
+                        <span class="lb-bean">🫘</span>
+                        <span class="lb-name">FallGuysFan</span>
+                    </div>
+                    <div class="lb-wins">35 wins</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Play -->
+        <section class="how-to-play">
+            <h2 class="section-title">🎮 How to Play</h2>
+            <div class="controls-grid">
+                <div class="control-item">
+                    <div class="key-group">
+                        <div class="key">W</div>
+                        <div class="key-row">
+                            <div class="key">A</div>
+                            <div class="key">S</div>
+                            <div class="key">D</div>
+                        </div>
+                    </div>
+                    <div class="control-label">Move</div>
+                </div>
+                <div class="control-item">
+                    <div class="key wide">SPACE</div>
+                    <div class="control-label">Jump</div>
+                </div>
+                <div class="control-item">
+                    <div class="key">SHIFT</div>
+                    <div class="control-label">Dive</div>
+                </div>
+                <div class="control-item">
+                    <div class="key">E</div>
+                    <div class="control-label">Grab</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">🫘 MEMEBEANS.io</span>
+                    <p>© 2026 MEMEBEANS. Not affiliated with beans.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Discord</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Screen (shown when play is clicked) -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-bean">🫘</div>
+            <div class="loading-text">Finding game...</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <div class="loading-tip">TIP: Hold SPACE while falling to dive faster!</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
